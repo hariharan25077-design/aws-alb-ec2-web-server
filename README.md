@@ -1,84 +1,146 @@
-\# AWS EC2 Web Server with Application Load Balancer
+# 🚀 AWS EC2 Web Server with Application Load Balancer
 
+## 📌 Project Overview
 
+This project demonstrates how to deploy and host a static website using **Amazon EC2, Apache Web Server, and Application Load Balancer (ALB)**.
 
-\## Project Overview
+The Application Load Balancer receives incoming HTTP traffic and forwards requests to a registered EC2 instance through a Target Group.
 
-This project hosts a website using Amazon EC2,
+The Target Group uses health checks to monitor the availability of the EC2 web server.
 
-Apache Web Server and Application Load Balancer.
+## 🏗️ Architecture
 
+```text
+              User / Browser
+                    |
+                    v
+        Application Load Balancer
+               (HTTP : 80)
+                    |
+                    v
+               Target Group
+             (Health Checks)
+                    |
+                    v
+              EC2 Instance
+             (Amazon Linux)
+                    |
+                    v
+            Apache Web Server
+                    |
+                    v
+                Website
+```
 
+## 🛠️ Technologies & AWS Services
 
-\## AWS Services Used
+| Technology / Service | Purpose |
+|---|---|
+| Amazon EC2 | Hosts the web server |
+| Application Load Balancer | Distributes incoming HTTP traffic |
+| Target Groups | Routes requests to registered targets |
+| Security Groups | Controls inbound and outbound traffic |
+| Amazon Linux | Operating system |
+| Apache HTTP Server | Hosts the website |
+| Git & GitHub | Version control and project storage |
 
-\- Amazon EC2
+## ⚙️ Implementation Steps
 
-\- Application Load Balancer (ALB)
+### 1. Launch EC2 Instance
+- Launched an Amazon Linux EC2 instance.
+- Configured the required Security Group.
+- Allowed HTTP traffic on port 80.
 
-\- Target Groups
+### 2. Install Apache Web Server
 
-\- Security Groups
+Executed the following commands:
 
-\- Amazon Linux
+```bash
+sudo dnf install -y httpd
+sudo systemctl start httpd
+sudo systemctl enable httpd
+```
 
-\- Apache HTTP Server
+### 3. Create a Website
 
+Created an HTML webpage inside:
 
+```text
+/var/www/html/index.html
+```
 
-\## Architecture
+Tested the website using:
 
-User Browser
+```bash
+curl http://localhost
+```
 
-&#x20;   |
+### 4. Configure Security Groups
 
-Application Load Balancer
+**ALB Security Group (alb-sg)**
 
-&#x20;   |
+- HTTP — Port 80
+- Source — 0.0.0.0/0
 
-Target Group
+**EC2 Security Group (ec2-web-sg)**
 
-&#x20;   |
+- HTTP — Port 80
+- Source — ALB Security Group
+- SSH — Port 22
+- Source — My IP
 
-EC2 Instance
+### 5. Create Target Group
+- Created a Target Group.
+- Selected EC2 instance as the target.
+- Configured HTTP on port 80.
+- Configured health check path as `/`.
 
-&#x20;   |
+### 6. Create Application Load Balancer
+- Created an internet-facing Application Load Balancer.
+- Configured HTTP listener on port 80.
+- Forwarded requests to the Target Group.
 
-Apache Web Server
+### 7. Verify Target Health
 
-&#x20;   |
+Checked the Target Group health status.
 
-Website
+**Expected status: Healthy**
 
+### 8. Access the Website
 
+Copied the Application Load Balancer DNS name and accessed the website through a browser.
 
-\## Implementation
+## ✅ Project Result
 
-1\. Launched Amazon Linux EC2 instance.
+Successfully deployed and accessed a website using:
 
-2\. Installed Apache Web Server.
+- Amazon EC2
+- Apache Web Server
+- Application Load Balancer
+- Target Group Health Checks
 
-3\. Created a sample website.
+The website was successfully accessed through the ALB DNS endpoint.
 
-4\. Configured Security Groups.
+## 📚 Key Learnings
 
-5\. Created Application Load Balancer.
+- Understanding Amazon EC2 instances.
+- Installing and configuring Apache.
+- Configuring AWS Security Groups.
+- Understanding Application Load Balancer.
+- Registering EC2 instances with Target Groups.
+- Understanding ALB health checks.
+- Using Git and GitHub for version control.
 
-6\. Created Target Group.
+## 🚀 Future Enhancements
 
-7\. Registered EC2 instance.
+- Add multiple EC2 instances.
+- Demonstrate traffic distribution across multiple servers.
+- Configure EC2 Auto Scaling.
+- Implement HTTPS using an SSL/TLS certificate.
+- Automate infrastructure provisioning using Terraform.
 
-8\. Configured HTTP listener.
+---
 
-9\. Verified Target Group health.
+**Project Status:** Successfully Completed ✅
 
-10\. Accessed website using ALB DNS.
-
-
-
-\## Result
-
-Successfully hosted and accessed a website
-
-through AWS Application Load Balancer.
-
+**Author:** Hari Haran
